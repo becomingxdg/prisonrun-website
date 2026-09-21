@@ -6,6 +6,7 @@
 
     <title>Prison Run</title>
 
+    <!-- Adobe Fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/lcc7lol.css">
 
     <style>
@@ -16,43 +17,116 @@
         html,
         body {
             margin: 0;
+            width: 100%;
             min-height: 100%;
         }
 
         body {
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #111;
-            color: #fff;
-            font-family: Arial, Helvetica, sans-serif;
-            text-align: center;
+            background: #00061f;
+            color: #ffffff;
+            font-family: "filson-pro", sans-serif;
+            font-weight: 400;
         }
 
-        main {
-            padding: 40px;
+        .page {
+            min-height: 100vh;
+            position: relative;
+            padding: 6.5vw 7.2vw;
         }
 
-        h1 {
-            margin: 0 0 20px;
-            font-size: clamp(48px, 10vw, 110px);
-            line-height: 0.9;
-            letter-spacing: -0.04em;
+        .intro {
+            max-width: 1050px;
         }
 
-        p {
+        .title {
+            margin: 0 0 8px;
+            color: #62f28b;
+            font-size: clamp(42px, 4.5vw, 76px);
+            line-height: 1;
+            font-weight: 500;
+            letter-spacing: -0.035em;
+        }
+
+        .statement {
             margin: 0;
-            font-size: 20px;
-            opacity: 0.7;
+            font-size: clamp(42px, 4.5vw, 76px);
+            line-height: 1.02;
+            font-weight: 500;
+            letter-spacing: -0.035em;
+        }
+
+        .footer {
+            position: absolute;
+            left: 7.2vw;
+            bottom: 8.5vw;
+        }
+
+        .email {
+            margin: 0 0 28px;
+            font-size: clamp(18px, 1.5vw, 25px);
+            line-height: 1.2;
+            font-weight: 400;
+            letter-spacing: -0.015em;
+        }
+
+        .brand {
+            margin: 0;
+            font-size: clamp(22px, 1.8vw, 30px);
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: -0.035em;
+        }
+
+        @media (max-width: 700px) {
+
+            .page {
+                padding: 40px 28px;
+            }
+
+            .title,
+            .statement {
+                font-size: clamp(36px, 10vw, 58px);
+            }
+
+            .footer {
+                position: absolute;
+                left: 28px;
+                bottom: 40px;
+            }
+
+            .email {
+                margin-bottom: 22px;
+                font-size: 18px;
+            }
+
+            .brand {
+                font-size: 24px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <main>
-        <h1>PRISON RUN</h1>
-        <p>Our new website is coming soon.</p>
+
+    <main class="page">
+
+        <section class="intro">
+            <h1 class="title">Prison Run</h1>
+
+            <p class="statement">
+                20 prison leavers.<br>
+                1 marathon.<br>
+                A chance to break the cycle.
+            </p>
+        </section>
+
+        <footer class="footer">
+            <p class="email">prisonrun@becomingx.com</p>
+            <p class="brand">BecomingX</p>
+        </footer>
+
     </main>
+
 </body>
 </html>
