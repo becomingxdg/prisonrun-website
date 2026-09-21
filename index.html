@@ -6,7 +6,6 @@
 
     <title>Prison Run</title>
 
-    <!-- Adobe Fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/lcc7lol.css">
 
     <style>
@@ -17,13 +16,14 @@
         html,
         body {
             margin: 0;
+            padding: 0;
             width: 100%;
             min-height: 100%;
         }
 
         body {
             min-height: 100vh;
-            background: #00061f;
+            background: #000f25;
             color: #ffffff;
             font-family: "filson-pro", sans-serif;
             font-weight: 400;
@@ -33,15 +33,16 @@
             min-height: 100vh;
             position: relative;
             padding: 6.5vw 7.2vw;
+            background: #000f25;
         }
 
         .intro {
-            max-width: 1050px;
+            max-width: 1200px;
         }
 
         .title {
             margin: 0 0 8px;
-            color: #62f28b;
+            color: #6ced96;
             font-size: clamp(42px, 4.5vw, 76px);
             line-height: 1;
             font-weight: 500;
@@ -50,6 +51,7 @@
 
         .statement {
             margin: 0;
+            color: #ffffff;
             font-size: clamp(42px, 4.5vw, 76px);
             line-height: 1.02;
             font-weight: 500;
@@ -64,18 +66,17 @@
 
         .email {
             margin: 0 0 28px;
+            color: #ffffff;
             font-size: clamp(18px, 1.5vw, 25px);
             line-height: 1.2;
             font-weight: 400;
             letter-spacing: -0.015em;
         }
 
-        .brand {
-            margin: 0;
-            font-size: clamp(22px, 1.8vw, 30px);
-            line-height: 1;
-            font-weight: 700;
-            letter-spacing: -0.035em;
+        .logo {
+            display: block;
+            width: 155px;
+            height: auto;
         }
 
         @media (max-width: 700px) {
@@ -90,7 +91,6 @@
             }
 
             .footer {
-                position: absolute;
                 left: 28px;
                 bottom: 40px;
             }
@@ -100,8 +100,8 @@
                 font-size: 18px;
             }
 
-            .brand {
-                font-size: 24px;
+            .logo {
+                width: 130px;
             }
         }
     </style>
@@ -123,7 +123,12 @@
 
         <footer class="footer">
             <p class="email">prisonrun@becomingx.com</p>
-            <p class="brand">BecomingX</p>
+
+            <img
+                class="logo"
+                src="images/becomingx-logo-white.svg"
+                alt="BecomingX"
+            >
         </footer>
 
     </main>
