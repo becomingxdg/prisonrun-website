@@ -26,7 +26,11 @@ body {
     min-height: 100vh;
     position: relative;
     padding: 6.5vw 7.2vw;
-    background: #000f25;
+    background-color: #000f25;
+    background-image: url("../images/background-1.svg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
 }
 
 .intro {
