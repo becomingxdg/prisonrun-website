@@ -66,6 +66,15 @@ body {
     letter-spacing: -0.015em;
 }
 
+.email a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.email a:hover {
+    text-decoration: underline;
+}
+
 .logo {
     display: block;
     width: 155px;
