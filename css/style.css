@@ -138,7 +138,7 @@ a {
 .simple-section h2 {
     margin: 0;
     font-size: clamp(38px, 4vw, 68px);
-    line-height: 1.0;
+    line-height: 1.2;
     font-weight: 500;
     letter-spacing: -0.045em;
 }
@@ -166,7 +166,7 @@ a {
     max-width: 1150px;
     margin: 0;
     font-size: clamp(48px, 6vw, 94px);
-    line-height: 1.0;
+    line-height: 1.2;
     font-weight: 500;
     letter-spacing: -0.055em;
 }
@@ -183,7 +183,7 @@ a {
     max-width: 900px;
     margin: clamp(28px, 3vw, 45px) 0 0;
     font-size: clamp(15px, 1.25vw, 21px);
-    line-height: 1.1;
+    line-height: 1.2;
     font-weight: 400;
     letter-spacing: -0.02em;
 }
@@ -233,7 +233,7 @@ a {
     margin: 14px 0 5px;
     color: var(--blue);
     font-size: clamp(17px, 1.35vw, 22px);
-    line-height: 1.0;
+    line-height: 1.2;
     font-weight: 500;
     letter-spacing: -0.035em;
 }
@@ -242,7 +242,7 @@ a {
     max-width: 270px;
     margin: 0;
     font-size: clamp(13px, 0.95vw, 16px);
-    line-height: 1.1;
+    line-height: 1.2;
     font-weight: 400;
     letter-spacing: -0.015em;
 }
@@ -294,7 +294,7 @@ a {
     margin: 0;
     color: var(--green);
     font-size: clamp(31px, 4vw, 62px);
-    line-height: 1.0;
+    line-height: 1.2;
     font-weight: 500;
     letter-spacing: -0.045em;
 }
@@ -309,7 +309,7 @@ a {
     display: block;
     color: var(--blue);
     font-size: clamp(17px, 1.35vw, 22px);
-    line-height: 1;
+    line-height: 1.2;
     font-weight: 500;
 }
 
@@ -319,7 +319,7 @@ a {
     margin-top: 5px;
     color: var(--white);
     font-size: clamp(12px, 0.9vw, 15px);
-    line-height: 1.1;
+    line-height: 1.2;
     font-weight: 400;
 }
 
@@ -346,7 +346,7 @@ a {
     max-width: 850px;
     margin: 22px 0 0;
     font-size: clamp(15px, 1.25vw, 20px);
-    line-height: 1.1;
+    line-height: 1.2;
     font-weight: 400;
     letter-spacing: -0.02em;
 }
@@ -370,7 +370,7 @@ a {
     margin: 15px 0 10px;
     color: var(--navy);
     font-size: clamp(18px, 1.55vw, 25px);
-    line-height: 1.0;
+    line-height: 1.2;
     font-weight: 500;
     letter-spacing: -0.04em;
 }
@@ -378,7 +378,7 @@ a {
 .impact-card p {
     margin: 0 0 12px;
     font-size: clamp(13px, 0.95vw, 16px);
-    line-height: 1.1;
+    line-height: 1.2;
     font-weight: 400;
     letter-spacing: -0.015em;
 }
@@ -410,7 +410,7 @@ a {
     max-width: 800px;
     margin: 25px 0 0;
     font-size: clamp(18px, 1.5vw, 25px);
-    line-height: 1.1;
+    line-height: 1.2;
     font-weight: 400;
 }
 
@@ -478,7 +478,7 @@ button:focus-visible,
 
     .hero h1 {
         font-size: clamp(44px, 12vw, 66px);
-        line-height: 1.0;
+        line-height: 1.2;
     }
 
     .hero-intro {
