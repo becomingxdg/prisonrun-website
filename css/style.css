@@ -193,8 +193,10 @@ a {
    ----------------------------------------- */
 
 .carousel-wrap {
-    max-width: 1400px;
-    margin: 0 auto;
+    width: calc(100% + var(--gutter));
+    max-width: none;
+    margin-left: 0;
+    margin-right: calc(-1 * var(--gutter));
 }
 
 .carousel {
