@@ -193,9 +193,9 @@ a {
    ----------------------------------------- */
 
 .carousel-wrap {
-    width: calc(100% + var(--gutter));
+    width: calc(100% + (2 * var(--gutter)));
     max-width: none;
-    margin-left: 0;
+    margin-left: calc(-1 * var(--gutter));
     margin-right: calc(-1 * var(--gutter));
 }
 
@@ -215,6 +215,7 @@ a {
     display: flex;
     gap: clamp(18px, 1.8vw, 30px);
     width: max-content;
+    padding-left: var(--gutter);
     padding-right: var(--gutter);
 }
 
@@ -228,7 +229,7 @@ a {
     width: 100%;
     aspect-ratio: 1.48 / 1;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: 10px;
 }
 
 .process-card h3 {
@@ -281,11 +282,11 @@ a {
     border-bottom: 10px solid transparent;
 }
 
-.carousel-button.prev::before {
+.carousel-button[data-carousel-prev]::before {
     border-right: 15px solid currentColor;
 }
 
-.carousel-button.next::before {
+.carousel-button[data-carousel-next]::before {
     border-left: 15px solid currentColor;
 }
 
@@ -352,7 +353,7 @@ a {
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: 10px;
 }
 
 /* -----------------------------------------
@@ -384,7 +385,7 @@ a {
     width: 100%;
     aspect-ratio: 1.42 / 1;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: 10px;
 }
 
 .impact-card h3 {
