@@ -82,7 +82,7 @@ a {
     font-size: clamp(15px, 1.15vw, 19px);
     font-weight: 500;
     line-height: 1;
-    letter-spacing: normal;
+    letter-spacing: -0.025em;
 }
 
 .site-nav {
@@ -140,7 +140,7 @@ a {
     font-size: clamp(38px, 4vw, 68px);
     line-height: 1.2;
     font-weight: 500;
-    letter-spacing: normal;
+    letter-spacing: -0.045em;
 }
 
 .section-dark .section-heading h2 {
@@ -158,17 +158,17 @@ a {
 }
 
 .hero-inner {
-    width: min(1400px, 100%);
+    width: min(1200px, 100%);
     margin: 0 auto;
 }
 
 .hero h1 {
     max-width: 1150px;
     margin: 0;
-    font-size: clamp(42px, 4.5vw, 72px);
+    font-size: clamp(48px, 6vw, 94px);
     line-height: 1.2;
     font-weight: 500;
-    letter-spacing: normal;
+    letter-spacing: -0.055em;
 }
 
 .hero h1 span {
@@ -183,9 +183,9 @@ a {
     max-width: 900px;
     margin: clamp(28px, 3vw, 45px) 0 0;
     font-size: clamp(15px, 1.25vw, 21px);
-    line-height: 1.5;
+    line-height: 1.2;
     font-weight: 400;
-    letter-spacing: normal;
+    letter-spacing: -0.02em;
 }
 
 /* -----------------------------------------
@@ -202,9 +202,9 @@ a {
 .carousel {
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
     scrollbar-width: none;
     outline: none;
+    -webkit-overflow-scrolling: touch;
 }
 
 .carousel::-webkit-scrollbar {
@@ -222,7 +222,6 @@ a {
 .process-card {
     width: clamp(235px, 21vw, 310px);
     flex: 0 0 auto;
-    scroll-snap-align: start;
 }
 
 .process-card img {
@@ -238,16 +237,16 @@ a {
     font-size: clamp(17px, 1.35vw, 22px);
     line-height: 1.2;
     font-weight: 500;
-    letter-spacing: normal;
+    letter-spacing: -0.035em;
 }
 
 .process-card p {
     max-width: 270px;
     margin: 0;
     font-size: clamp(13px, 0.95vw, 16px);
-    line-height: 1.5;
+    line-height: 1.2;
     font-weight: 400;
-    letter-spacing: normal;
+    letter-spacing: -0.015em;
 }
 
 .carousel-controls {
@@ -310,7 +309,7 @@ a {
     font-size: clamp(31px, 4vw, 62px);
     line-height: 1.2;
     font-weight: 500;
-    letter-spacing: normal;
+    letter-spacing: -0.045em;
 }
 
 .quote-copy cite {
@@ -333,7 +332,7 @@ a {
     margin-top: 5px;
     color: var(--white);
     font-size: clamp(12px, 0.9vw, 15px);
-    line-height: 1.5;
+    line-height: 1.2;
     font-weight: 400;
 }
 
@@ -360,9 +359,9 @@ a {
     max-width: 850px;
     margin: 22px 0 0;
     font-size: clamp(15px, 1.25vw, 20px);
-    line-height: 1.5;
+    line-height: 1.2;
     font-weight: 400;
-    letter-spacing: normal;
+    letter-spacing: -0.02em;
 }
 
 .impact-grid {
@@ -386,15 +385,15 @@ a {
     font-size: clamp(18px, 1.55vw, 25px);
     line-height: 1.2;
     font-weight: 500;
-    letter-spacing: normal;
+    letter-spacing: -0.04em;
 }
 
 .impact-card p {
     margin: 0 0 12px;
     font-size: clamp(13px, 0.95vw, 16px);
-    line-height: 1.5;
+    line-height: 1.2;
     font-weight: 400;
-    letter-spacing: normal;
+    letter-spacing: -0.015em;
 }
 
 .impact-card a {
@@ -424,7 +423,7 @@ a {
     max-width: 800px;
     margin: 25px 0 0;
     font-size: clamp(18px, 1.5vw, 25px);
-    line-height: 1.5;
+    line-height: 1.2;
     font-weight: 400;
 }
 
@@ -497,7 +496,7 @@ button:focus-visible,
 
     .hero-intro {
         font-size: 16px;
-        line-height: 1.5;
+        line-height: 1.08;
     }
 
     .content-section,
