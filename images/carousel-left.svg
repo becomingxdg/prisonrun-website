@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Artwork" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 50 50">
+  <!-- Generator: Adobe Illustrator 29.8.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 160)  -->
+  <defs>
+    <style>
+      .st0, .st1, .st2 {
+        fill: none;
+      }
+
+      .st1 {
+        stroke-linecap: round;
+      }
+
+      .st1, .st2 {
+        stroke: #209cd8;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <g id="Group_2">
+    <g id="Ellipse_2">
+      <circle class="st0" cx="25" cy="25" r="25"/>
+      <circle class="st2" cx="25" cy="25" r="23.5"/>
+    </g>
+    <line id="Line_3" class="st1" x1="29.2" y1="37.5" x2="16.7" y2="25.1"/>
+    <line id="Line_4" class="st1" x1="16.7" y1="25.1" x2="29.2" y2="12.6"/>
+  </g>
+</svg>
