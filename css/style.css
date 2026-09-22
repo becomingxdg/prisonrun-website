@@ -254,6 +254,7 @@ a {
     justify-content: flex-end;
     gap: 9px;
     margin-top: 20px;
+    padding-right: var(--gutter);
 }
 
 .carousel-button {
