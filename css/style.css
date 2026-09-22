@@ -229,7 +229,7 @@ a {
     width: 100%;
     aspect-ratio: 1.48 / 1;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 5px;
 }
 
 .process-card h3 {
@@ -263,37 +263,29 @@ a {
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: transparent;
-    color: var(--blue);
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    color: transparent;
     font: inherit;
     font-size: 0;
     line-height: 1;
     cursor: pointer;
-    display: grid;
-    place-items: center;
 }
 
-.carousel-button::before {
-    content: "";
-    display: block;
-    width: 0;
-    height: 0;
-    border-top: 10px solid transparent;
-    border-bottom: 10px solid transparent;
+.carousel-button[data-carousel-prev] {
+    background-image: url("../images/carousel-left.svg");
 }
 
-.carousel-button[data-carousel-prev]::before {
-    border-right: 15px solid currentColor;
-}
-
-.carousel-button[data-carousel-next]::before {
-    border-left: 15px solid currentColor;
+.carousel-button[data-carousel-next] {
+    background-image: url("../images/carousel-right.svg");
 }
 
 .carousel-button:hover,
 .carousel-button:focus-visible {
-    background: var(--blue);
-    color: var(--navy);
+    background-color: transparent;
+    color: transparent;
 }
 
 /* -----------------------------------------
@@ -353,7 +345,7 @@ a {
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 5px;
 }
 
 /* -----------------------------------------
@@ -385,7 +377,7 @@ a {
     width: 100%;
     aspect-ratio: 1.42 / 1;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 5px;
 }
 
 .impact-card h3 {
