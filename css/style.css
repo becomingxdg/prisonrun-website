@@ -159,14 +159,14 @@ a {
 }
 
 .hero-inner {
-    width: min(1200px, 100%);
+    width: min(1400px, 100%);
     margin: 0 auto;
 }
 
 .hero h1 {
     max-width: 1150px;
     margin: 0;
-    font-size: clamp(48px, 6vw, 94px);
+    font-size: clamp(44px, 5.5vw, 86px);
     line-height: 1.2;
     font-weight: 500;
     letter-spacing: 0.01em;
