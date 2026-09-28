@@ -299,9 +299,13 @@ a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(220px, 310px);
     gap: clamp(40px, 8vw, 130px);
-    align-items: end;
+    align-items: start;
     padding-top: clamp(60px, 7vw, 110px);
     padding-bottom: clamp(100px, 11vw, 170px);
+}
+
+.quote-copy {
+    min-width: 0;
 }
 
 .quote-copy blockquote {
@@ -314,36 +318,6 @@ a {
     letter-spacing: 0.005em;
 }
 
-.quote-copy cite {
-    display: block;
-    margin-top: 28px;
-    font-style: normal;
-}
-
-.quote-copy cite strong {
-    display: block;
-    color: var(--blue);
-    font-size: clamp(17px, 1.35vw, 22px);
-    line-height: 1.2;
-    font-weight: 500;
-    letter-spacing: normal;
-}
-
-.quote-copy cite span {
-    display: block;
-    max-width: 300px;
-    margin-top: 5px;
-    color: var(--white);
-    font-size: clamp(12px, 0.9vw, 15px);
-    line-height: 1.2;
-    font-weight: 400;
-    letter-spacing: normal;
-}
-
-/* -----------------------------------------
-   White BecomingX section
-   ----------------------------------------- */
-
 .quote-image {
     margin: 0;
 }
@@ -354,6 +328,32 @@ a {
     object-fit: cover;
     border-radius: 5px;
 }
+
+.quote-image figcaption {
+    margin-top: 18px;
+}
+
+.quote-image figcaption strong {
+    display: block;
+    color: var(--blue);
+    font-size: clamp(17px, 1.35vw, 22px);
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.quote-image figcaption span {
+    display: block;
+    max-width: 300px;
+    margin-top: 5px;
+    color: var(--white);
+    font-size: clamp(12px, 0.9vw, 15px);
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+/* -----------------------------------------
+   White BecomingX section
+   ----------------------------------------- */
 
 .becomingx-section .section-heading h2 {
     color: var(--navy);
