@@ -228,7 +228,7 @@ a {
     width: 100%;
     aspect-ratio: 1.48 / 1;
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: 14px;
 }
 
 .process-card h3 {
@@ -327,7 +327,7 @@ a {
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: 14px;
 }
 
 .quote-image figcaption {
@@ -387,7 +387,7 @@ a {
     width: 100%;
     aspect-ratio: 1.42 / 1;
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: 14px;
 }
 
 .impact-card h3 {
