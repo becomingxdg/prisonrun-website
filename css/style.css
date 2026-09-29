@@ -64,7 +64,7 @@ a {
    ----------------------------------------- */
 
 .site-header {
-    position: absolute;
+    position: fixed;
     z-index: 20;
     top: 0;
     left: 0;
@@ -73,7 +73,13 @@ a {
     align-items: center;
     justify-content: space-between;
     gap: 40px;
-    padding: 22px var(--gutter);
+    padding: 22px var(--gutter) 55px;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 15, 37, 0.92) 0%,
+        rgba(0, 15, 37, 0.65) 35%,
+        rgba(0, 15, 37, 0) 100%
+    );
 }
 
 .brand {
@@ -158,8 +164,8 @@ a {
 }
 
 .hero-inner {
-    width: min(1200px, 100%);
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
 }
 
 .hero h1 {
@@ -478,14 +484,20 @@ button:focus-visible,
 @media (max-width: 800px) {
 
     html {
-        scroll-padding-top: 72px;
+        scroll-padding-top: 90px;
     }
 
     .site-header {
-        position: relative;
+        position: fixed;
         align-items: flex-start;
-        padding: 20px 28px;
+        padding: 20px 28px 50px;
         gap: 18px;
+        background: linear-gradient(
+            to bottom,
+            rgba(0, 15, 37, 0.92) 0%,
+            rgba(0, 15, 37, 0.65) 40%,
+            rgba(0, 15, 37, 0) 100%
+        );
     }
 
     .site-nav {
@@ -501,7 +513,7 @@ button:focus-visible,
 
     .hero {
         min-height: auto;
-        padding: 70px 28px;
+        padding: 125px 28px 70px;
     }
 
     .hero h1 {
@@ -594,7 +606,7 @@ button:focus-visible,
     }
 
     .hero {
-        padding-top: 55px;
+        padding-top: 115px;
     }
 
     .hero h1 {
