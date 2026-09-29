@@ -95,7 +95,7 @@ a {
     text-decoration: none;
     font-size: clamp(12px, 0.85vw, 15px);
     font-weight: 400;
-    line-height: 1;
+    line-height: 1.2;
     transition: color 180ms ease;
 }
 
@@ -183,7 +183,7 @@ a {
     max-width: 900px;
     margin: clamp(28px, 3vw, 45px) 0 0;
     font-size: clamp(15px, 1.25vw, 21px);
-    line-height: 1.2;
+    line-height: 1.35;
     font-weight: 400;
     letter-spacing: -0.02em;
 }
@@ -244,7 +244,7 @@ a {
     max-width: 270px;
     margin: 0;
     font-size: clamp(13px, 0.95vw, 16px);
-    line-height: 1.2;
+    line-height: 1.35;
     font-weight: 400;
     letter-spacing: -0.015em;
 }
@@ -349,7 +349,7 @@ a {
     margin-top: 5px;
     color: var(--white);
     font-size: clamp(12px, 0.9vw, 15px);
-    line-height: 1.2;
+    line-height: 1.3;
     font-weight: 400;
 }
 
@@ -370,7 +370,7 @@ a {
     max-width: 850px;
     margin: 22px 0 0;
     font-size: clamp(15px, 1.25vw, 20px);
-    line-height: 1.2;
+    line-height: 1.35;
     font-weight: 400;
     letter-spacing: -0.02em;
 }
@@ -402,7 +402,7 @@ a {
 .impact-card p {
     margin: 0 0 12px;
     font-size: clamp(13px, 0.95vw, 16px);
-    line-height: 1.2;
+    line-height: 1.35;
     font-weight: 400;
     letter-spacing: -0.015em;
 }
@@ -410,6 +410,7 @@ a {
 .impact-card a {
     color: var(--navy);
     font-size: clamp(12px, 0.9vw, 15px);
+    line-height: 1.3;
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -436,7 +437,7 @@ a {
     max-width: 800px;
     margin: 25px 0 0;
     font-size: clamp(18px, 1.5vw, 25px);
-    line-height: 1.2;
+    line-height: 1.35;
     font-weight: 400;
 }
 
@@ -495,6 +496,7 @@ button:focus-visible,
 
     .site-nav a {
         font-size: 12px;
+        line-height: 1.2;
     }
 
     .hero {
@@ -509,7 +511,7 @@ button:focus-visible,
 
     .hero-intro {
         font-size: 16px;
-        line-height: 1.08;
+        line-height: 1.35;
     }
 
     .content-section,
@@ -561,6 +563,10 @@ button:focus-visible,
         padding-bottom: 75px;
     }
 
+    .simple-section p {
+        line-height: 1.35;
+    }
+
     .site-footer {
         padding: 35px 28px 45px;
     }
@@ -596,6 +602,7 @@ button:focus-visible,
 
     .hero-intro {
         font-size: 15px;
+        line-height: 1.35;
     }
 
     .section-heading h2,
@@ -613,6 +620,7 @@ button:focus-visible,
 
     .quote-image figcaption span {
         max-width: 260px;
+        line-height: 1.3;
     }
 }
 
