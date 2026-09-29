@@ -7,22 +7,20 @@
         fill: none;
       }
 
-      .st1 {
-        stroke-linecap: round;
+      .st1, .st2 {
+        stroke: #168cff;
+        stroke-width: 3px;
       }
 
-      .st1, .st2 {
-        stroke: #209cd8;
-        stroke-width: 3px;
+      .st2 {
+        stroke-linecap: round;
       }
     </style>
   </defs>
-  <g id="Group_2">
-    <g id="Ellipse_2">
-      <circle class="st0" cx="25" cy="25" r="25"/>
-      <circle class="st2" cx="25" cy="25" r="23.5"/>
-    </g>
-    <line id="Line_3" class="st1" x1="20.8" y1="12.5" x2="33.3" y2="24.9"/>
-    <line id="Line_4" class="st1" x1="33.3" y1="24.9" x2="20.8" y2="37.4"/>
+  <g id="Ellipse_2">
+    <circle class="st0" cx="25" cy="25" r="25"/>
+    <circle class="st1" cx="25" cy="25" r="23.5"/>
   </g>
+  <line id="Line_3" class="st2" x1="20.8" y1="12.5" x2="33.3" y2="24.9"/>
+  <line id="Line_4" class="st2" x1="33.3" y1="24.9" x2="20.8" y2="37.4"/>
 </svg>
