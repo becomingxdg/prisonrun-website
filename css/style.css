@@ -293,14 +293,20 @@ a {
    ----------------------------------------- */
 
 .quote-section {
-    max-width: 1400px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(220px, 310px);
     gap: clamp(40px, 8vw, 130px);
     align-items: end;
     padding-top: clamp(60px, 7vw, 110px);
     padding-bottom: clamp(100px, 11vw, 170px);
+}
+
+.quote-copy {
+    max-width: 950px;
 }
 
 .quote-copy blockquote {
@@ -311,30 +317,6 @@ a {
     line-height: 1.2;
     font-weight: 500;
     letter-spacing: -0.045em;
-}
-
-.quote-copy cite {
-    display: block;
-    margin-top: 28px;
-    font-style: normal;
-}
-
-.quote-copy cite strong {
-    display: block;
-    color: var(--blue);
-    font-size: clamp(17px, 1.35vw, 22px);
-    line-height: 1.2;
-    font-weight: 500;
-}
-
-.quote-copy cite span {
-    display: block;
-    max-width: 300px;
-    margin-top: 5px;
-    color: var(--white);
-    font-size: clamp(12px, 0.9vw, 15px);
-    line-height: 1.2;
-    font-weight: 400;
 }
 
 .quote-image {
@@ -348,9 +330,37 @@ a {
     border-radius: 5px;
 }
 
+.quote-image figcaption {
+    margin-top: 18px;
+    font-style: normal;
+}
+
+.quote-image figcaption strong {
+    display: block;
+    color: var(--blue);
+    font-size: clamp(17px, 1.35vw, 22px);
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.quote-image figcaption span {
+    display: block;
+    max-width: 300px;
+    margin-top: 5px;
+    color: var(--white);
+    font-size: clamp(12px, 0.9vw, 15px);
+    line-height: 1.2;
+    font-weight: 400;
+}
+
 /* -----------------------------------------
    White BecomingX section
    ----------------------------------------- */
+
+.becomingx-section .section-heading {
+    margin-left: 0;
+    margin-right: 0;
+}
 
 .becomingx-section .section-heading h2 {
     color: var(--navy);
@@ -367,7 +377,7 @@ a {
 
 .impact-grid {
     max-width: 1400px;
-    margin: 0 auto;
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(18px, 2vw, 32px);
@@ -410,8 +420,10 @@ a {
    ----------------------------------------- */
 
 .simple-section {
-    max-width: 1400px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
     padding-top: clamp(80px, 9vw, 135px);
     padding-bottom: clamp(80px, 9vw, 135px);
 }
@@ -599,12 +611,13 @@ button:focus-visible,
         font-size: 24px;
     }
 
-    .quote-copy cite span {
+    .quote-image figcaption span {
         max-width: 260px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }
