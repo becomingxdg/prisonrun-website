@@ -29,6 +29,11 @@ body {
     --gutter: clamp(28px, 7.2vw, 110px);
 }
 
+
+/* -----------------------------------------
+   Base
+   ----------------------------------------- */
+
 img {
     display: block;
     max-width: 100%;
@@ -168,7 +173,7 @@ button {
 .hero-title-overlay {
     position: absolute;
     left: var(--gutter);
-    bottom: clamp(28px, 4vw, 65px);
+    bottom: clamp(18px, 2.5vw, 40px);
     margin: 0;
     color: var(--white);
     font-size: clamp(80px, 11vw, 165px);
@@ -531,7 +536,7 @@ button:focus-visible,
 
     .hero-title-overlay {
         left: 28px;
-        bottom: 30px;
+        bottom: 20px;
         font-size: clamp(68px, 19vw, 112px);
         line-height: 0.82;
     }
@@ -632,7 +637,7 @@ button:focus-visible,
 
     .hero-title-overlay {
         left: 28px;
-        bottom: 24px;
+        bottom: 16px;
         font-size: clamp(62px, 20vw, 100px);
         line-height: 0.82;
     }
