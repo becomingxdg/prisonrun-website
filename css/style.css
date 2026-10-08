@@ -380,6 +380,28 @@ a {
     border-radius: 5px;
 }
 
+.quote-image figcaption {
+    margin-top: 15px;
+}
+
+.quote-image figcaption strong {
+    display: block;
+    color: var(--blue);
+    font-size: clamp(17px, 1.35vw, 22px);
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.quote-image figcaption span {
+    display: block;
+    max-width: 300px;
+    margin-top: 5px;
+    color: var(--white);
+    font-size: clamp(12px, 0.9vw, 15px);
+    line-height: 1.2;
+    font-weight: 400;
+}
+
 /* -----------------------------------------
    White BecomingX section
    ----------------------------------------- */
@@ -435,6 +457,62 @@ a {
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+/* -----------------------------------------
+   Coaching team
+   ----------------------------------------- */
+
+.coaching-section .section-heading h2 {
+    color: var(--blue);
+}
+
+.coaching-section .section-heading p {
+    max-width: 850px;
+    margin: 22px 0 0;
+    color: var(--white);
+    font-size: clamp(15px, 1.25vw, 20px);
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.coaching-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 32px);
+}
+
+.coaching-card {
+    min-width: 0;
+}
+
+.coaching-card img {
+    width: 100%;
+    aspect-ratio: 1.42 / 1;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.coaching-card h3 {
+    margin: 15px 0 10px;
+    color: var(--blue);
+    font-size: clamp(18px, 1.55vw, 25px);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+}
+
+.coaching-card p {
+    max-width: 300px;
+    margin: 0;
+    color: var(--white);
+    font-size: clamp(13px, 0.95vw, 16px);
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -0.015em;
 }
 
 /* -----------------------------------------
@@ -589,7 +667,8 @@ button:focus-visible,
         width: min(65vw, 280px);
     }
 
-    .impact-grid {
+    .impact-grid,
+    .coaching-grid {
         grid-template-columns: 1fr 1fr;
         gap: 35px 16px;
     }
@@ -650,11 +729,13 @@ button:focus-visible,
         font-size: clamp(38px, 12vw, 54px);
     }
 
-    .impact-grid {
+    .impact-grid,
+    .coaching-grid {
         grid-template-columns: 1fr;
     }
 
-    .impact-card h3 {
+    .impact-card h3,
+    .coaching-card h3 {
         font-size: 24px;
     }
 
