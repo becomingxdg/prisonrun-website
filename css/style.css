@@ -24,6 +24,9 @@
     --text-md: clamp(13px, 0.95vw, 16px);
     --text-sm: clamp(12px, 0.9vw, 15px);
     --title: clamp(18px, 1.55vw, 25px);
+
+    /* Line height for running text (headings stay at the body's 1.2) */
+    --leading-text: 1.35;
 }
 
 /* -----------------------------------------
@@ -176,6 +179,7 @@ h2 {
     max-width: 850px;
     margin: 22px 0 0;
     font-size: var(--text-lg);
+    line-height: var(--leading-text);
     letter-spacing: -0.02em;
 }
 
@@ -218,7 +222,7 @@ h2 {
     max-width: 900px;
     margin: clamp(45px, 5vw, 75px) 0 0;
     font-size: var(--text-lg);
-    line-height: 1.35;
+    line-height: var(--leading-text);
     letter-spacing: -0.02em;
 }
 
@@ -244,6 +248,7 @@ h2 {
 .card p {
     margin: 0;
     font-size: var(--text-md);
+    line-height: var(--leading-text);
     letter-spacing: -0.015em;
 }
 
@@ -253,6 +258,7 @@ h2 {
     gap: 4px 14px;
     margin-top: 12px;
     font-size: var(--text-sm);
+    line-height: var(--leading-text);
     font-weight: 500;
     text-underline-offset: 3px;
 }
@@ -361,6 +367,7 @@ h2 {
     max-width: 310px;
     margin-top: 5px;
     font-size: var(--text-sm);
+    line-height: var(--leading-text);
     letter-spacing: -0.015em;
 }
 
@@ -372,6 +379,7 @@ h2 {
     max-width: 800px;
     margin: 25px 0;
     font-size: clamp(18px, 1.5vw, 25px);
+    line-height: var(--leading-text);
 }
 
 .simple a {
