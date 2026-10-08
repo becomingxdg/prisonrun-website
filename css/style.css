@@ -153,10 +153,6 @@ a {
     letter-spacing: -0.045em;
 }
 
-.section-dark .section-heading {
-    max-width: none;
-}
-
 .section-dark .section-heading h2 {
     color: var(--blue);
 }
@@ -187,7 +183,7 @@ a {
 .hero-title-overlay {
     position: absolute;
     left: var(--gutter);
-    bottom: clamp(12px, 2.5vw, 36px);
+    bottom: clamp(28px, 4vw, 65px);
     margin: 0;
     color: var(--white);
     font-size: clamp(80px, 11vw, 165px);
@@ -325,8 +321,8 @@ a {
    ----------------------------------------- */
 
 .quote-section {
-    max-width: none;
-    margin: 0;
+    max-width: 1400px;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(220px, 310px);
     gap: clamp(40px, 8vw, 130px);
@@ -378,28 +374,6 @@ a {
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: 5px;
-}
-
-.quote-image figcaption {
-    margin-top: 15px;
-}
-
-.quote-image figcaption strong {
-    display: block;
-    color: var(--blue);
-    font-size: clamp(17px, 1.35vw, 22px);
-    line-height: 1.2;
-    font-weight: 500;
-}
-
-.quote-image figcaption span {
-    display: block;
-    max-width: 300px;
-    margin-top: 5px;
-    color: var(--white);
-    font-size: clamp(12px, 0.9vw, 15px);
-    line-height: 1.2;
-    font-weight: 400;
 }
 
 /* -----------------------------------------
@@ -461,6 +435,7 @@ a {
 
 /* -----------------------------------------
    Coaching team
+   Same four-column structure as BecomingX
    ----------------------------------------- */
 
 .coaching-section .section-heading h2 {
@@ -485,10 +460,6 @@ a {
     gap: clamp(18px, 2vw, 32px);
 }
 
-.coaching-card {
-    min-width: 0;
-}
-
 .coaching-card img {
     width: 100%;
     aspect-ratio: 1.42 / 1;
@@ -498,7 +469,7 @@ a {
 
 .coaching-card h3 {
     margin: 15px 0 10px;
-    color: var(--blue);
+    color: var(--green);
     font-size: clamp(18px, 1.55vw, 25px);
     line-height: 1.2;
     font-weight: 500;
@@ -506,7 +477,6 @@ a {
 }
 
 .coaching-card p {
-    max-width: 300px;
     margin: 0;
     color: var(--white);
     font-size: clamp(13px, 0.95vw, 16px);
@@ -608,7 +578,7 @@ button:focus-visible,
 
     .hero-title-overlay {
         left: 28px;
-        bottom: 18px;
+        bottom: 30px;
         font-size: clamp(68px, 19vw, 112px);
         transform: translateY(6px);
     }
@@ -710,7 +680,7 @@ button:focus-visible,
 
     .hero-title-overlay {
         left: 28px;
-        bottom: 14px;
+        bottom: 24px;
         font-size: clamp(62px, 20vw, 100px);
         transform: translateY(6px);
     }
