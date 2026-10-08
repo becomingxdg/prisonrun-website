@@ -18,7 +18,7 @@
     --max-width: 1400px;
     --edge: max(var(--gutter), (100vw - var(--max-width)) / 2);
 
-    --radius: 5px;
+    --radius: 8px;
 
     --text-lg: clamp(15px, 1.25vw, 20px);
     --text-md: clamp(13px, 0.95vw, 16px);
