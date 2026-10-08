@@ -7,60 +7,94 @@
     --green: #6ced96;
     --white: #ffffff;
     --blue: #168cff;
+
+    /* Per-section colours (overridden by .light and .coaching) */
+    --heading: var(--blue);
+    --card-title: var(--blue);
+
+    /* One side edge for every section, header, footer and the carousel.
+       Equals the gutter, or centres content once the viewport passes --max-width. */
     --gutter: clamp(28px, 7.2vw, 110px);
+    --max-width: 1400px;
+    --edge: max(var(--gutter), (100vw - var(--max-width)) / 2);
+
+    --radius: 5px;
+
+    --text-lg: clamp(15px, 1.25vw, 20px);
+    --text-md: clamp(13px, 0.95vw, 16px);
+    --text-sm: clamp(12px, 0.9vw, 15px);
+    --title: clamp(18px, 1.55vw, 25px);
 }
+
+/* -----------------------------------------
+   Base
+   ----------------------------------------- */
 
 * {
     box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 80px;
 }
 
 body {
     margin: 0;
-    background-color: var(--navy);
-    background-image: url("../images/background-1.svg");
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
+    background: var(--navy) url("../images/background-1.svg") center top / cover no-repeat;
     color: var(--white);
     font-family: "filson-pro", sans-serif;
-    font-weight: 300;
+    font-weight: 400;
+    line-height: 1.2;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 
-img {
-    display: block;
-    max-width: 100%;
-}
-
+img,
 video {
     display: block;
+}
+
+img {
+    max-width: 100%;
 }
 
 a {
     color: inherit;
 }
 
-button,
-a {
+a,
+button {
     -webkit-tap-highlight-color: transparent;
 }
 
+h2 {
+    margin: 0;
+    color: var(--heading);
+    font-size: clamp(40px, 2.4vw + 24px, 68px);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
 .visually-hidden {
-    position: absolute !important;
-    width: 1px !important;
-    height: 1px !important;
-    padding: 0 !important;
-    margin: -1px !important;
-    overflow: hidden !important;
-    clip: rect(0, 0, 0, 0) !important;
-    white-space: nowrap !important;
-    border: 0 !important;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html,
+    .carousel {
+        scroll-behavior: smooth;
+    }
 }
 
 /* -----------------------------------------
@@ -74,10 +108,11 @@ a {
     left: 0;
     width: 100%;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 40px;
-    padding: 22px var(--gutter) 55px;
+    gap: 18px 40px;
+    padding: 22px var(--edge) 55px;
     background: linear-gradient(
         to bottom,
         rgba(0, 6, 18, 0.46) 0%,
@@ -97,14 +132,14 @@ a {
 
 .site-nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: clamp(18px, 2.2vw, 38px);
+    gap: 10px clamp(15px, 2.2vw, 38px);
 }
 
 .site-nav a {
     text-decoration: none;
     font-size: clamp(12px, 0.85vw, 15px);
-    font-weight: 400;
     line-height: 1;
     transition: color 180ms ease;
 }
@@ -118,43 +153,30 @@ a {
    Sections
    ----------------------------------------- */
 
-.section-dark {
-    background-color: transparent;
+.section {
+    padding: clamp(70px, 8vw, 125px) var(--edge);
 }
 
-.section-light {
+.light {
+    --heading: var(--navy);
+    --card-title: var(--navy);
     background: var(--white);
     color: var(--navy);
 }
 
-.content-section,
-.quote-section,
-.simple-section {
-    padding-left: var(--gutter);
-    padding-right: var(--gutter);
-}
-
-.content-section {
-    padding-top: clamp(70px, 7vw, 115px);
-    padding-bottom: clamp(80px, 8vw, 125px);
+.coaching {
+    --card-title: var(--green);
 }
 
 .section-heading {
-    max-width: 1400px;
-    margin: 0 auto clamp(35px, 4vw, 60px);
+    margin-bottom: clamp(35px, 4vw, 60px);
 }
 
-.section-heading h2,
-.simple-section h2 {
-    margin: 0;
-    font-size: clamp(38px, 4vw, 68px);
-    line-height: 1.2;
-    font-weight: 500;
-    letter-spacing: -0.045em;
-}
-
-.section-dark .section-heading h2 {
-    color: var(--blue);
+.section-heading p {
+    max-width: 850px;
+    margin: 22px 0 0;
+    font-size: var(--text-lg);
+    letter-spacing: -0.02em;
 }
 
 /* -----------------------------------------
@@ -162,120 +184,106 @@ a {
    ----------------------------------------- */
 
 .hero {
-    padding: 0;
+    --hero-size: clamp(64px, 8.2vw + 40px, 165px);
+    padding-top: 0;
 }
 
-.hero-media {
-    position: relative;
-    width: 100%;
-    height: 78vh;
-    min-height: 600px;
-    overflow: hidden;
-}
-
-.hero-image {
-    width: 100%;
-    height: 100%;
+.hero-video {
+    width: calc(100% + 2 * var(--edge));
+    height: 75vh;
+    min-height: clamp(430px, 60vw, 600px);
+    margin-inline: calc(-1 * var(--edge));
     object-fit: cover;
-    object-position: center center;
 }
 
-.hero-title-overlay {
-    position: absolute;
-    left: var(--gutter);
-    bottom: clamp(28px, 4vw, 65px);
-    margin: 0;
-    color: var(--white);
-    font-size: clamp(80px, 11vw, 165px);
+/* One h1, two lines; the first line is pulled up over the video */
+.hero-title {
+    position: relative;
+    margin: -0.82em 0 0;
+    font-size: var(--hero-size);
     line-height: 0.82;
     font-weight: 500;
     letter-spacing: -0.055em;
-    transform: translateY(6px);
 }
 
-.hero-copy {
-    padding: 0 var(--gutter) clamp(80px, 9vw, 135px);
+.hero-title span {
+    display: block;
 }
 
-.hero-title-running {
-    max-width: 1150px;
-    margin: -0.02em 0 0;
+.hero-title span:last-child {
     color: var(--green);
-    font-size: clamp(80px, 11vw, 165px);
-    line-height: 0.82;
-    font-weight: 500;
-    letter-spacing: -0.055em;
-    transform: translateY(6px);
 }
 
 .hero-intro {
     max-width: 900px;
     margin: clamp(45px, 5vw, 75px) 0 0;
-    font-size: clamp(15px, 1.25vw, 21px);
+    font-size: var(--text-lg);
     line-height: 1.35;
-    font-weight: 400;
     letter-spacing: -0.02em;
+}
+
+/* -----------------------------------------
+   Cards (carousel, BecomingX, coaching)
+   ----------------------------------------- */
+
+.card img {
+    width: 100%;
+    aspect-ratio: 1.45 / 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.card h3 {
+    margin: 15px 0 8px;
+    color: var(--card-title);
+    font-size: var(--title);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+}
+
+.card p {
+    margin: 0;
+    font-size: var(--text-md);
+    letter-spacing: -0.015em;
+}
+
+.card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 12px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-underline-offset: 3px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 32px);
 }
 
 /* -----------------------------------------
    Carousel
    ----------------------------------------- */
 
-.carousel-wrap {
-    width: calc(100% + (2 * var(--gutter)));
-    max-width: none;
-    margin-left: calc(-1 * var(--gutter));
-    margin-right: calc(-1 * var(--gutter));
-}
-
 .carousel {
+    display: flex;
+    gap: clamp(16px, 1.8vw, 30px);
+    margin: 0 calc(-1 * var(--edge));
+    padding: 0 var(--edge);
+    list-style: none;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    outline: none;
-    -webkit-overflow-scrolling: touch;
 }
 
 .carousel::-webkit-scrollbar {
     display: none;
 }
 
-.carousel-track {
-    display: flex;
-    gap: clamp(18px, 1.8vw, 30px);
-    width: max-content;
-    padding-left: var(--gutter);
-    padding-right: var(--gutter);
-}
-
-.process-card {
-    width: clamp(235px, 21vw, 310px);
-    flex: 0 0 auto;
-}
-
-.process-card img {
-    width: 100%;
-    aspect-ratio: 1.48 / 1;
-    object-fit: cover;
-    border-radius: 5px;
-}
-
-.process-card h3 {
-    margin: 14px 0 5px;
-    color: var(--blue);
-    font-size: clamp(17px, 1.35vw, 22px);
-    line-height: 1.2;
-    font-weight: 500;
-    letter-spacing: -0.035em;
-}
-
-.process-card p {
-    max-width: 270px;
-    margin: 0;
-    font-size: clamp(13px, 0.95vw, 16px);
-    line-height: 1.2;
-    font-weight: 400;
-    letter-spacing: -0.015em;
+.carousel .card {
+    flex: 0 0 min(78vw, 310px);
 }
 
 .carousel-controls {
@@ -290,198 +298,69 @@ a {
     height: 42px;
     padding: 0;
     border: 0;
-    border-radius: 0;
-    background-color: transparent;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    color: transparent;
-    font: inherit;
-    font-size: 0;
-    line-height: 1;
     cursor: pointer;
 }
 
 .carousel-button[data-carousel-prev] {
-    background-image: url("../images/carousel-left.svg");
+    background: url("../images/carousel-left.svg") center / contain no-repeat;
 }
 
 .carousel-button[data-carousel-next] {
-    background-image: url("../images/carousel-right.svg");
-}
-
-.carousel-button:hover,
-.carousel-button:focus-visible {
-    background-color: transparent;
-    color: transparent;
+    background: url("../images/carousel-right.svg") center / contain no-repeat;
 }
 
 /* -----------------------------------------
    Quote
    ----------------------------------------- */
 
-.quote-section {
-    max-width: 1400px;
-    margin: 0 auto;
+.quote {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(220px, 310px);
     gap: clamp(40px, 8vw, 130px);
     align-items: end;
-    padding-top: clamp(60px, 7vw, 110px);
     padding-bottom: clamp(100px, 11vw, 170px);
 }
 
-.quote-copy blockquote {
+.quote blockquote {
     max-width: 950px;
     margin: 0;
     color: var(--green);
-    font-size: clamp(31px, 4vw, 62px);
-    line-height: 1.2;
+    font-size: clamp(32px, 2.4vw + 24px, 62px);
     font-weight: 500;
     letter-spacing: -0.045em;
 }
 
-.quote-copy cite {
-    display: block;
-    margin-top: 28px;
-    font-style: normal;
-}
-
-.quote-copy cite strong {
-    display: block;
-    color: var(--blue);
-    font-size: clamp(17px, 1.35vw, 22px);
-    line-height: 1.2;
-    font-weight: 500;
-}
-
-.quote-copy cite span {
-    display: block;
-    max-width: 300px;
-    margin-top: 5px;
-    color: var(--white);
-    font-size: clamp(12px, 0.9vw, 15px);
-    line-height: 1.2;
-    font-weight: 400;
-}
-
-.quote-image {
+.quote figure {
     margin: 0;
 }
 
-.quote-image img {
+.quote img {
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: var(--radius);
 }
 
-/* -----------------------------------------
-   White BecomingX section
-   ----------------------------------------- */
-
-.becomingx-section .section-heading h2 {
-    color: var(--navy);
+.quote figcaption {
+    margin-top: 15px;
 }
 
-.becomingx-section .section-heading p {
-    max-width: 850px;
-    margin: 22px 0 0;
-    font-size: clamp(15px, 1.25vw, 20px);
-    line-height: 1.2;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+.quote figcaption strong,
+.quote figcaption span {
+    display: block;
 }
 
-.impact-grid {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(18px, 2vw, 32px);
-}
-
-.impact-card img {
-    width: 100%;
-    aspect-ratio: 1.42 / 1;
-    object-fit: cover;
-    border-radius: 5px;
-}
-
-.impact-card h3 {
-    margin: 15px 0 10px;
-    color: var(--navy);
-    font-size: clamp(18px, 1.55vw, 25px);
-    line-height: 1.2;
-    font-weight: 500;
-    letter-spacing: -0.04em;
-}
-
-.impact-card p {
-    margin: 0 0 12px;
-    font-size: clamp(13px, 0.95vw, 16px);
-    line-height: 1.2;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-}
-
-.impact-card a {
-    color: var(--navy);
-    font-size: clamp(12px, 0.9vw, 15px);
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-/* -----------------------------------------
-   Coaching team
-   Same four-column structure as BecomingX
-   ----------------------------------------- */
-
-.coaching-section .section-heading h2 {
+.quote figcaption strong {
     color: var(--blue);
-}
-
-.coaching-section .section-heading p {
-    max-width: 850px;
-    margin: 22px 0 0;
-    color: var(--white);
-    font-size: clamp(15px, 1.25vw, 20px);
-    line-height: 1.2;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-}
-
-.coaching-grid {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(18px, 2vw, 32px);
-}
-
-.coaching-card img {
-    width: 100%;
-    aspect-ratio: 1.42 / 1;
-    object-fit: cover;
-    border-radius: 5px;
-}
-
-.coaching-card h3 {
-    margin: 15px 0 10px;
-    color: var(--green);
-    font-size: clamp(18px, 1.55vw, 25px);
-    line-height: 1.2;
+    font-size: var(--title);
     font-weight: 500;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.035em;
 }
 
-.coaching-card p {
-    margin: 0;
-    color: var(--white);
-    font-size: clamp(13px, 0.95vw, 16px);
-    line-height: 1.2;
-    font-weight: 400;
+.quote figcaption span {
+    max-width: 310px;
+    margin-top: 5px;
+    font-size: var(--text-sm);
     letter-spacing: -0.015em;
 }
 
@@ -489,28 +368,14 @@ a {
    Support / Follow
    ----------------------------------------- */
 
-.simple-section {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding-top: clamp(80px, 9vw, 135px);
-    padding-bottom: clamp(80px, 9vw, 135px);
-}
-
-.simple-section h2 {
-    color: var(--blue);
-}
-
-.simple-section p {
+.simple p {
     max-width: 800px;
-    margin: 25px 0 0;
+    margin: 25px 0;
     font-size: clamp(18px, 1.5vw, 25px);
-    line-height: 1.2;
-    font-weight: 400;
 }
 
-.simple-section a {
+.simple a {
     color: var(--green);
-    text-decoration: underline;
     text-underline-offset: 4px;
 }
 
@@ -519,209 +384,40 @@ a {
    ----------------------------------------- */
 
 .site-footer {
-    padding: 45px var(--gutter) 60px;
+    padding: 45px var(--edge) 60px;
 }
 
 .site-footer img {
-    width: 155px;
     height: auto;
 }
 
 /* -----------------------------------------
-   Accessibility
+   Responsive
    ----------------------------------------- */
 
-a:focus-visible,
-button:focus-visible,
-.carousel:focus-visible {
-    outline: 2px solid var(--green);
-    outline-offset: 4px;
+@media (max-width: 1000px) {
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-/* -----------------------------------------
-   Mobile
-   ----------------------------------------- */
-
 @media (max-width: 800px) {
-
-    html {
-        scroll-padding-top: 72px;
+    .quote {
+        grid-template-columns: 1fr;
+        gap: 35px;
     }
 
-    .site-header {
-        position: fixed;
-        align-items: flex-start;
-        padding: 20px 28px 50px;
-        gap: 18px;
-        background: linear-gradient(
-            to bottom,
-            rgba(0, 6, 18, 0.46) 0%,
-            rgba(0, 6, 18, 0.325) 40%,
-            rgba(0, 6, 18, 0) 100%
-        );
-    }
-
-    .site-nav {
-        justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 10px 18px;
-    }
-
-    .site-nav a {
-        font-size: 12px;
-    }
-
-    .hero-media {
-        height: 72vh;
-        min-height: 500px;
-    }
-
-    .hero-title-overlay {
-        left: 28px;
-        bottom: 30px;
-        font-size: clamp(68px, 19vw, 112px);
-        transform: translateY(6px);
-    }
-
-    .hero-copy {
-        padding: 0 28px 75px;
-    }
-
-    .hero-title-running {
-        font-size: clamp(68px, 19vw, 112px);
-        transform: translateY(6px);
-    }
-
-    .hero-intro {
-        margin-top: 40px;
-        font-size: 16px;
-        line-height: 1.35;
-    }
-
-    .content-section,
-    .quote-section,
-    .simple-section {
-        padding-left: 28px;
-        padding-right: 28px;
-    }
-
-    .content-section {
-        padding-top: 65px;
-        padding-bottom: 70px;
-    }
-
-    .carousel-track {
-        gap: 16px;
-    }
-
-    .process-card {
-        width: min(78vw, 320px);
+    .quote figure {
+        width: min(65vw, 280px);
     }
 
     .carousel-controls {
         justify-content: flex-start;
     }
-
-    .quote-section {
-        grid-template-columns: 1fr;
-        gap: 35px;
-        padding-top: 65px;
-        padding-bottom: 85px;
-    }
-
-    .quote-copy blockquote {
-        font-size: clamp(32px, 9vw, 52px);
-    }
-
-    .quote-image {
-        width: min(65vw, 280px);
-    }
-
-    .impact-grid,
-    .coaching-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 35px 16px;
-    }
-
-    .simple-section {
-        padding-top: 75px;
-        padding-bottom: 75px;
-    }
-
-    .site-footer {
-        padding: 35px 28px 45px;
-    }
 }
 
 @media (max-width: 520px) {
-
-    .site-header {
-        display: block;
-    }
-
-    .brand {
-        display: block;
-        margin-bottom: 18px;
-    }
-
-    .site-nav {
-        justify-content: flex-start;
-        gap: 9px 15px;
-    }
-
-    .site-nav a {
-        font-size: 11px;
-    }
-
-    .hero-media {
-        height: 68vh;
-        min-height: 430px;
-    }
-
-    .hero-title-overlay {
-        left: 28px;
-        bottom: 24px;
-        font-size: clamp(62px, 20vw, 100px);
-        transform: translateY(6px);
-    }
-
-    .hero-title-running {
-        font-size: clamp(62px, 20vw, 100px);
-        transform: translateY(6px);
-    }
-
-    .hero-intro {
-        font-size: 15px;
-    }
-
-    .section-heading h2,
-    .simple-section h2 {
-        font-size: clamp(38px, 12vw, 54px);
-    }
-
-    .impact-grid,
-    .coaching-grid {
+    .card-grid {
         grid-template-columns: 1fr;
-    }
-
-    .impact-card h3,
-    .coaching-card h3 {
-        font-size: 24px;
-    }
-
-    .quote-copy cite span {
-        max-width: 260px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    * {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
     }
 }
