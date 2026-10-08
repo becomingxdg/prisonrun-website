@@ -153,7 +153,6 @@ a {
     letter-spacing: -0.045em;
 }
 
-/* FIX: dark section headings align with the content gutter */
 .section-dark .section-heading {
     max-width: none;
 }
@@ -326,8 +325,8 @@ a {
    ----------------------------------------- */
 
 .quote-section {
-    max-width: 1400px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(220px, 310px);
     gap: clamp(40px, 8vw, 130px);
