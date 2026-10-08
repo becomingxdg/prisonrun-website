@@ -187,7 +187,7 @@ a {
 .hero-title-overlay {
     position: absolute;
     left: var(--gutter);
-    bottom: clamp(28px, 4vw, 65px);
+    bottom: clamp(12px, 2.5vw, 36px);
     margin: 0;
     color: var(--white);
     font-size: clamp(80px, 11vw, 165px);
@@ -530,7 +530,7 @@ button:focus-visible,
 
     .hero-title-overlay {
         left: 28px;
-        bottom: 30px;
+        bottom: 18px;
         font-size: clamp(68px, 19vw, 112px);
         transform: translateY(6px);
     }
@@ -631,7 +631,7 @@ button:focus-visible,
 
     .hero-title-overlay {
         left: 28px;
-        bottom: 24px;
+        bottom: 14px;
         font-size: clamp(62px, 20vw, 100px);
         transform: translateY(6px);
     }
