@@ -1,41 +1,29 @@
 /* =========================================
-   PRISON RUN — CAROUSEL
+   PRISON RUN
    ========================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".carousel-wrap").forEach((wrap) => {
-        const carousel = wrap.querySelector(".carousel");
-        const prev = wrap.querySelector("[data-carousel-prev]");
-        const next = wrap.querySelector("[data-carousel-next]");
+/* Carousel: each button scrolls by one card plus the gap */
+document.querySelectorAll("[data-carousel]").forEach((root) => {
+    const track = root.querySelector(".carousel");
 
-        if (!carousel) return;
+    const step = () => {
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return track.firstElementChild.offsetWidth + gap;
+    };
 
-        const getStep = () => {
-            const card = carousel.querySelector(".process-card");
+    root.querySelector("[data-carousel-prev]").addEventListener("click", () => {
+        track.scrollBy({ left: -step() });
+    });
 
-            if (!card) {
-                return carousel.clientWidth * 0.8;
-            }
-
-            const track = carousel.querySelector(".carousel-track");
-            const styles = window.getComputedStyle(track);
-            const gap = parseFloat(styles.columnGap || styles.gap) || 0;
-
-            return card.getBoundingClientRect().width + gap;
-        };
-
-        prev?.addEventListener("click", () => {
-            carousel.scrollBy({
-                left: -getStep(),
-                behavior: "smooth"
-            });
-        });
-
-        next?.addEventListener("click", () => {
-            carousel.scrollBy({
-                left: getStep(),
-                behavior: "smooth"
-            });
-        });
+    root.querySelector("[data-carousel-next]").addEventListener("click", () => {
+        track.scrollBy({ left: step() });
     });
 });
+
+/* Hero video: don't autoplay for people who ask for reduced motion */
+const heroVideo = document.querySelector(".hero-video");
+
+if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+}
