@@ -387,6 +387,26 @@ h2 {
     text-underline-offset: 4px;
 }
 
+/* Smaller running text inside a .simple section (the first p stays large) */
+.simple .small {
+    font-size: var(--text-md);
+    letter-spacing: -0.015em;
+}
+
+.simple ul {
+    margin: 0 0 25px;
+    padding-left: 1.2em;
+    line-height: var(--leading-text);
+}
+
+.simple li + li {
+    margin-top: 10px;
+}
+
+.simple li::marker {
+    color: var(--green);
+}
+
 /* Leadership development: text left, image right */
 .split {
     display: grid;
