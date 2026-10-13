@@ -387,6 +387,19 @@ h2 {
     text-underline-offset: 4px;
 }
 
+/* Support us: text left, image right */
+.split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(40px, 8vw, 130px);
+    align-items: center;
+}
+
+.split img {
+    width: 100%;
+    height: auto;
+}
+
 /* -----------------------------------------
    Footer
    ----------------------------------------- */
@@ -417,6 +430,11 @@ h2 {
 
     .quote figure {
         width: min(65vw, 280px);
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+        gap: 40px;
     }
 
     .carousel-controls {
