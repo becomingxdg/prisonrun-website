@@ -387,7 +387,7 @@ h2 {
     text-underline-offset: 4px;
 }
 
-/* Support us: text left, image right */
+/* Leadership development: text left, image right */
 .split {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
