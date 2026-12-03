@@ -257,10 +257,16 @@ h2 {
     margin-left: -0.075em;
 }
 
-/* Half the page wide, matching the left column of .split, with room on the right for more */
+/* Intro text on the left, statistics on the right: the same two columns as .split */
+.hero-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--split-gap);
+    align-items: start;
+    margin-top: clamp(45px, 5vw, 75px);
+}
+
 .hero-intro {
-    max-width: calc((100% - var(--split-gap)) / 2);
-    margin: clamp(45px, 5vw, 75px) 0 0;
     font-size: var(--text-lg);
     line-height: var(--leading-text);
     letter-spacing: -0.02em;
@@ -276,6 +282,40 @@ h2 {
 
 .hero-intro strong {
     font-weight: 700;
+}
+
+/* The figures size themselves from the column width (cqw), so "£20.9 billion"
+   always fits on one line. */
+.hero-stats {
+    container-type: inline-size;
+    display: grid;
+    gap: clamp(36px, 4vw, 64px);
+}
+
+.stat {
+    margin: 0;
+}
+
+.stat-figure,
+.stat-label {
+    display: block;
+}
+
+.stat-figure {
+    margin-left: -0.025em;
+    color: var(--green);
+    font-size: clamp(40px, 16cqw, 110px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+.stat-label {
+    max-width: 22em;
+    margin-top: clamp(8px, 1vw, 14px);
+    font-size: clamp(18px, 1.5vw, 25px);
+    line-height: var(--leading-text);
+    letter-spacing: -0.02em;
 }
 
 /* -----------------------------------------
@@ -532,8 +572,9 @@ h2 {
         gap: 40px;
     }
 
-    .hero-intro {
-        max-width: none;
+    .hero-body {
+        grid-template-columns: 1fr;
+        gap: 50px;
     }
 
     .carousel-controls {
