@@ -288,6 +288,44 @@ h2 {
 }
 
 /* The first line is the title: same size and weight as the card titles, but white */
+.journey-intro {
+    margin-bottom: clamp(40px, 5vw, 70px);
+}
+
+/* Five stages: outlined boxes whose colour fades from blue to green,
+   joined by short lines. --i (0-4) is set on each step in the HTML. */
+.steps {
+    --link: clamp(30px, 3.5vw, 48px);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.step {
+    --from: color-mix(in srgb, var(--green) calc(var(--i) * 25%), var(--blue));
+    --to: color-mix(in srgb, var(--green) calc((var(--i) + 1) * 25%), var(--blue));
+    position: relative;
+    margin-bottom: var(--link);
+    padding: clamp(24px, 3vw, 40px);
+    border: 1px solid var(--from);
+    border-radius: var(--radius);
+}
+
+.step:last-child {
+    margin-bottom: 0;
+}
+
+.step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: var(--link);
+    background: linear-gradient(var(--from), var(--to));
+}
+
 .intro p:first-child {
     margin-bottom: 0.6em;
     font-size: var(--title);
