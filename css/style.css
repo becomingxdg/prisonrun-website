@@ -20,6 +20,9 @@
 
     --radius: 8px;
 
+    /* Gap between the two columns of a split layout (also sets the hero intro's width) */
+    --split-gap: clamp(40px, 8vw, 130px);
+
     --text-lg: clamp(15px, 1.25vw, 20px);
     --text-md: clamp(13px, 0.95vw, 16px);
     --text-sm: clamp(12px, 0.9vw, 15px);
@@ -254,12 +257,25 @@ h2 {
     margin-left: -0.075em;
 }
 
+/* Half the page wide, matching the left column of .split, with room on the right for more */
 .hero-intro {
-    max-width: 900px;
+    max-width: calc((100% - var(--split-gap)) / 2);
     margin: clamp(45px, 5vw, 75px) 0 0;
     font-size: var(--text-lg);
     line-height: var(--leading-text);
     letter-spacing: -0.02em;
+}
+
+.hero-intro p {
+    margin: 0 0 1em;
+}
+
+.hero-intro p:last-child {
+    margin-bottom: 0;
+}
+
+.hero-intro strong {
+    font-weight: 700;
 }
 
 /* -----------------------------------------
@@ -470,7 +486,7 @@ h2 {
 .split {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(40px, 8vw, 130px);
+    gap: var(--split-gap);
     align-items: center;
 }
 
@@ -514,6 +530,10 @@ h2 {
     .split {
         grid-template-columns: 1fr;
         gap: 40px;
+    }
+
+    .hero-intro {
+        max-width: none;
     }
 
     .carousel-controls {
