@@ -287,8 +287,16 @@ h2 {
     margin-bottom: 0;
 }
 
+/* The first line is the title: same size and weight as the card titles, but white */
+.intro p:first-child {
+    margin-bottom: 0.6em;
+    font-size: var(--title);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+}
+
 .intro strong {
-    font-weight: 700;
+    font-weight: inherit;
 }
 
 .hero-stats {
