@@ -290,6 +290,7 @@ h2 {
     container-type: inline-size;
     display: grid;
     gap: clamp(36px, 4vw, 64px);
+    margin-top: clamp(140px, 12vw, 190px); /* staggered: starts about halfway down the text */
 }
 
 .stat {
@@ -303,7 +304,7 @@ h2 {
 
 .stat-figure {
     margin-left: -0.025em;
-    color: var(--green);
+    color: var(--blue);
     font-size: clamp(40px, 16cqw, 110px);
     font-weight: 500;
     line-height: 1;
@@ -313,7 +314,7 @@ h2 {
 .stat-label {
     max-width: 22em;
     margin-top: clamp(8px, 1vw, 14px);
-    font-size: clamp(18px, 1.5vw, 25px);
+    font-size: var(--text-lg);
     line-height: var(--leading-text);
     letter-spacing: -0.02em;
 }
@@ -575,6 +576,10 @@ h2 {
     .hero-body {
         grid-template-columns: 1fr;
         gap: 50px;
+    }
+
+    .hero-stats {
+        margin-top: 0;
     }
 
     .carousel-controls {
