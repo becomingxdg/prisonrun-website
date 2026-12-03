@@ -257,16 +257,18 @@ h2 {
     margin-left: -0.075em;
 }
 
-/* Intro text on the left, statistics on the right: the same two columns as .split */
+/* Intro text centred, with the two statistics side by side underneath */
 .hero-body {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--split-gap);
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(50px, 6vw, 90px);
     margin-top: clamp(45px, 5vw, 75px);
+    text-align: center;
 }
 
 .hero-intro {
+    max-width: 800px;
     font-size: var(--text-lg);
     line-height: var(--leading-text);
     letter-spacing: -0.02em;
@@ -284,16 +286,18 @@ h2 {
     font-weight: 700;
 }
 
-/* The figures size themselves from the column width (cqw), so "£20.9 billion"
-   always fits on one line. */
 .hero-stats {
-    container-type: inline-size;
     display: grid;
-    gap: clamp(36px, 4vw, 64px);
-    margin-top: clamp(140px, 12vw, 190px); /* staggered: starts about halfway down the text */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--split-gap);
+    width: 100%;
+    max-width: 1000px;
 }
 
+/* Each figure sizes itself from its own column width (cqw), so "£20.9b"
+   always fits on one line. */
 .stat {
+    container-type: inline-size;
     margin: 0;
 }
 
@@ -303,17 +307,16 @@ h2 {
 }
 
 .stat-figure {
-    margin-left: -0.025em;
     color: var(--blue);
-    font-size: clamp(40px, 16cqw, 110px);
+    font-size: clamp(40px, 22cqw, 120px);
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.045em;
 }
 
 .stat-label {
-    max-width: 22em;
-    margin-top: clamp(8px, 1vw, 14px);
+    max-width: 16em;
+    margin: clamp(8px, 1vw, 14px) auto 0;
     font-size: var(--text-lg);
     line-height: var(--leading-text);
     letter-spacing: -0.02em;
@@ -576,21 +579,17 @@ h2 {
         gap: 40px;
     }
 
-    .hero-body {
-        grid-template-columns: 1fr;
-        gap: 50px;
-    }
-
-    .hero-stats {
-        margin-top: 0;
-    }
-
     .carousel-controls {
         justify-content: flex-start;
     }
 }
 
 @media (max-width: 520px) {
+    .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
     .card-grid {
         grid-template-columns: 1fr;
     }
