@@ -248,6 +248,12 @@ h2 {
     letter-spacing: -0.03em;
 }
 
+/* Letters have a little space built in at their left side, which grows with the font size.
+   This pulls each line back so the first letters line up with the button's left edge. */
+.hero-content > :not(.button) {
+    margin-left: -0.075em;
+}
+
 .hero-intro {
     max-width: 900px;
     margin: clamp(45px, 5vw, 75px) 0 0;
@@ -262,8 +268,8 @@ h2 {
 
 .button {
     display: inline-block;
-    padding: 0.85em 1.6em;
-    border-radius: var(--radius);
+    padding: 0.85em 1.8em;
+    border-radius: 999px;
     background: var(--green);
     color: var(--navy);
     font-size: var(--text-lg);
