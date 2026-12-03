@@ -267,22 +267,27 @@ h2 {
     text-align: center;
 }
 
-.hero-intro {
+.centred {
+    text-align: center;
+}
+
+.intro {
     max-width: 800px;
+    margin-inline: auto;
     font-size: var(--text-lg);
     line-height: var(--leading-text);
     letter-spacing: -0.02em;
 }
 
-.hero-intro p {
+.intro p {
     margin: 0 0 1em;
 }
 
-.hero-intro p:last-child {
+.intro p:last-child {
     margin-bottom: 0;
 }
 
-.hero-intro strong {
+.intro strong {
     font-weight: 700;
 }
 
