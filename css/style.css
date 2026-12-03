@@ -188,19 +188,19 @@ h2 {
    ----------------------------------------- */
 
 .hero {
-    --hero-size: clamp(64px, 8.2vw + 40px, 165px);
+    --hero-size: clamp(56px, 5.5vw + 24px, 120px);
     padding-top: 0;
 }
 
-/* Video and title share one grid cell: the video sets the height (full screen),
-   the title sits on top of it at the bottom left. */
+/* Video and text share one grid cell: the video sets the height (full screen),
+   the text sits on top of it at the bottom left. */
 .hero-media {
     display: grid;
     margin-inline: calc(-1 * var(--edge));
 }
 
 .hero-video,
-.hero-title {
+.hero-content {
     grid-area: 1 / 1;
 }
 
@@ -211,22 +211,41 @@ h2 {
     object-fit: cover;
 }
 
+/* Covers the whole video; the navy tint fades up from the bottom so the text stands out */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0 var(--edge) clamp(40px, 6vw, 90px);
+    background: linear-gradient(
+        to top,
+        rgba(0, 15, 37, 0.85) 0%,
+        rgba(0, 15, 37, 0.55) 30%,
+        rgba(0, 15, 37, 0) 65%
+    );
+}
+
+.hero-eyebrow {
+    margin: 0 0 clamp(8px, 1vw, 14px);
+    font-size: var(--text-lg);
+    letter-spacing: -0.02em;
+}
+
 .hero-title {
-    align-self: end;
     margin: 0;
-    padding: 0 var(--edge) clamp(28px, 4vw, 65px);
+    color: var(--green);
     font-size: var(--hero-size);
-    line-height: 0.82;
+    line-height: 0.9;
     font-weight: 500;
     letter-spacing: -0.055em;
 }
 
-.hero-title span {
-    display: block;
-}
-
-.hero-title span:last-child {
-    color: var(--green);
+.hero-tagline {
+    max-width: 700px;
+    margin: clamp(14px, 1.6vw, 24px) 0 clamp(22px, 2.4vw, 36px);
+    font-size: clamp(22px, 2.2vw + 4px, 36px);
+    letter-spacing: -0.03em;
 }
 
 .hero-intro {
@@ -235,6 +254,29 @@ h2 {
     font-size: var(--text-lg);
     line-height: var(--leading-text);
     letter-spacing: -0.02em;
+}
+
+/* -----------------------------------------
+   Button
+   ----------------------------------------- */
+
+.button {
+    display: inline-block;
+    padding: 0.85em 1.6em;
+    border-radius: var(--radius);
+    background: var(--green);
+    color: var(--navy);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+    background: var(--white);
 }
 
 /* -----------------------------------------
