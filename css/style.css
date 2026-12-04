@@ -285,6 +285,12 @@ h2 {
     margin-bottom: 0;
 }
 
+/* Section headings inside a centred intro use the standard h2 style */
+.intro h2 {
+    margin-bottom: 22px;
+    text-wrap: balance;
+}
+
 /* The first line is the title: same size and weight as the card titles, but white */
 .journey-intro {
     margin-bottom: clamp(40px, 5vw, 70px);
