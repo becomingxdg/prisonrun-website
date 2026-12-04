@@ -620,3 +620,62 @@ h2 {
         grid-template-columns: 1fr;
     }
 }
+
+/* -----------------------------------------
+   Password screen (js/gate.js)
+   ----------------------------------------- */
+
+html.locked body > *:not(#gate) {
+    display: none;
+}
+
+#gate {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--navy);
+    color: var(--white);
+}
+
+.gate-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(100%, 320px);
+}
+
+.gate-title {
+    margin: 0 0 8px;
+    color: var(--green);
+    font-size: var(--title);
+    font-weight: 500;
+}
+
+.gate-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gate-form input {
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--white);
+    font: inherit;
+}
+
+.gate-error {
+    margin: 0;
+    color: #ff8a8a;
+}
+
+.gate-form .button {
+    align-self: flex-start;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
