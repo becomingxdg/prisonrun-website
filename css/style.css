@@ -579,7 +579,10 @@ h2 {
 }
 
 .site-footer img {
+    display: block;
     height: auto;
+    /* Gap between the email address and the BecomingX logo */
+    margin-top: 40px;
 }
 
 /* -----------------------------------------
