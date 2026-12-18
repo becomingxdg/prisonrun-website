@@ -700,3 +700,8 @@ html.locked body > *:not(#gate) {
 .intro .button-row {
     margin-top: 2em;
 }
+
+/* Leave room above "More than a marathon." when jumping to it from the menu */
+#about {
+    scroll-margin-top: 70px;
+}
